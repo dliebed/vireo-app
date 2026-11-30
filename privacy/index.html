@@ -30,7 +30,7 @@
     <section class="title">
       <h1>Privacy policy</h1>
       <p>Vireo is a personal health and fitness companion. This policy explains what information the app collects, how it is used, and the choices you have.</p>
-      <p class="updated">Last updated 17 November 2026</p>
+      <p class="updated">Last updated 30 November 2026</p>
     </section>
     <article class="doc">
   <h2>Who is responsible</h2>
@@ -39,7 +39,7 @@
   <h2>Information we collect</h2>
   <ul>
     <li>Account details: your name, email address and chosen username. Your password is never stored directly; only a secure cryptographic hash of it is kept.</li>
-    <li>Health and fitness data, read through Android Health Connect with your permission: heart rate variability, resting heart rate, sleep, recovery, activity and steps, calories, nutrition and food entries, hydration, weight, body fat, height and related metrics.</li>
+    <li>Health and fitness data, read through Android Health Connect with your permission: heart rate variability, resting heart rate, sleep, recovery, activity and steps, calories, weight, body fat, height and related metrics.</li>
     <li>Data from your Google account, only if you connect it (see “Data from Google” below).</li>
     <li>Profile and biometrics you enter: age, gender, height, weight, body-fat estimate and activity level.</li>
     <li>Your location, only when you tap “Use current location” while looking for a gym. It is used once to find gyms near you and is not stored.</li>
@@ -83,7 +83,7 @@
   <ul>
     <li><strong>Your account and syncing</strong> (name, email, username, profile, training logs, board data, preferences): this is needed to provide the service you signed up for (Article 6(1)(b) GDPR, contract).</li>
     <li><strong>Health data</strong> (readings from Health Connect and Fitbit, such as sleep, heart rate and heart rate variability, activity, weight and body measurements, and the injuries, check-ins and weight you enter yourself): this is data about your health, a special category. We use it only with your explicit consent (Article 9(2)(a) GDPR). You give it with a separate, optional checkbox when you create an account, or on one screen the first time you open the app if your account has no decision yet. The consent is separate from accepting the terms, and Vireo works without it: you can log climbs and get training plans, and Capacity, sleep and recovery stay empty until you allow health data.</li>
-    <li><strong>Optional connections and features you start yourself</strong> (Google Fitbit, Calendar and Drive, sending a meal photo or text to Gemini, your location for gym search, crash reports): your consent, given when you connect, tap or switch them on (Article 6(1)(a) GDPR). Linking a climbing board, importing a history file and Climb together are features you ask for; we use the data to provide them (contract).</li>
+    <li><strong>Optional connections and features you start yourself</strong> (Google Fitbit, Calendar and Drive, sending your plan notes to Gemini, your location for gym search, crash reports): your consent, given when you connect, tap or switch them on (Article 6(1)(a) GDPR). Linking a climbing board, importing a history file and Climb together are features you ask for; we use the data to provide them (contract).</li>
     <li><strong>Keeping the service safe and affordable:</strong> a daily count of how many Gemini requests each account makes, so one account cannot run up the bill or abuse the service. It holds no text or images. Our legitimate interest (Article 6(1)(f) GDPR).</li>
   </ul>
 
@@ -108,7 +108,7 @@
     <li>Our cloud database and sign-in service run at Supabase in Ireland (AWS region eu-west-1), inside the EU.</li>
     <li>Gemini requests go through a small Vireo function at Supabase that adds our key and forwards the request to Google’s Gemini API. Google may process that request outside the EU, including in the United States. The request holds only what you chose to send, not your account details.</li>
     <li>Fitbit, Calendar and Drive connections, and crash reports, are handled by Google, which may also process data outside the EU.</li>
-    <li>OpenStreetMap services and Open Food Facts are run by their own operators, and we do not control where their servers are.</li>
+    <li>OpenStreetMap services are run by their own operators, and we do not control where their servers are.</li>
   </ul>
   <p>When data leaves the EU, the transfer relies on a safeguard the GDPR allows, such as an adequacy decision or standard contractual clauses, as offered by the provider.</p>
 
@@ -128,11 +128,10 @@
   <h2>Third-party services</h2>
   <ul>
     <li>Android Health Connect provides on-device access to your health data.</li>
-    <li>Google’s Gemini API reads text and images you choose to send, so the app can understand them: food you describe in words, photos of meals and nutrition labels, and the optional free-text plan notes from training setup (off by default; you confirm the result before anything is applied).</li>
+    <li>Google’s Gemini API reads text you choose to send, so the app can understand it: the optional free-text plan notes from training setup (off by default; you confirm the result before anything is applied).</li>
     <li>Supabase hosts the cloud database that stores your account data.</li>
     <li>Board makers’ own services (Kilter, MoonBoard and the Aurora Climbing boards) receive your board login only if you link that board, only to sign you in and read your logbook, as described under “Climbing boards”.</li>
     <li>OpenStreetMap services (Overpass and Nominatim) are used to find climbing gyms. When you tap “Use current location”, your coordinates are sent once to find gyms nearby; when you search by name, the words you type are sent. Nothing is stored by Vireo, and no account details or health data are sent.</li>
-    <li>Open Food Facts is used to look up foods you scan by barcode and to search foods by name. The words you search for are sent to it, together with your country and the app’s language, so it can show products sold there. No account details, name or health data are sent.</li>
     <li>Google Firebase Crashlytics receives a crash report only if you turn on “Send crash reports” in Settings. It is off by default and you can turn it off at any time. A report holds the error trace, your phone model, Android version, app version and a random installation ID; Vireo adds no health data or account details to it.</li>
   </ul>
   <p>We do not sell your personal data or use it for advertising.</p>
