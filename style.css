@@ -915,7 +915,7 @@ h1, h2, h3, p { margin: 0; }
 .tile--heart { background: #FFDCC8; color: #54290D; }
 .tile--fingers { background: #D9ECD1; color: #1A3C19; }
 .tile--weight { background: #FEE4C6; color: #443116; }
-.tile--water { background: #D3EAF4; color: #003A48; }
+.tile--sessions { background: #D3EAF4; color: #003A48; }
 .tile__label { font-size: 14px; font-weight: 650; }
 .tile__value {
   margin-top: 12px;
