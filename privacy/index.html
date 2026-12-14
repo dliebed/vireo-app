@@ -30,7 +30,7 @@
     <section class="title">
       <h1>Privacy policy</h1>
       <p>Vireo is a personal health and fitness companion. This policy explains what information the app collects, how it is used, and the choices you have.</p>
-      <p class="updated">Last updated 30 November 2026</p>
+      <p class="updated">Last updated 14 December 2026</p>
     </section>
     <article class="doc">
   <h2>Who is responsible</h2>
@@ -100,12 +100,14 @@
     <li>The daily Gemini request counter described above. It is a number per day with no content. Once your account is deleted it is no longer linked to your name or email.</li>
     <li>Anything stored in your own Google account, such as training sessions Vireo added to your Google Calendar and videos it backed up to your Google Drive. Remove those in Google. You can also disconnect Vireo there.</li>
     <li>Crash reports, if you turned on “Send crash reports”, which are held by Google Firebase Crashlytics under its own retention rules.</li>
+    <li>Account emails already sent to you, which Resend deletes after 30 days.</li>
     <li>Your account with a board maker (Kilter, MoonBoard, Aurora), which Vireo never changes.</li>
   </ul>
 
   <h2>Where your data is processed, and transfers outside the EU</h2>
   <ul>
     <li>Our cloud database and sign-in service run at Supabase in Ireland (AWS region eu-west-1), inside the EU.</li>
+    <li>Account emails are sent by Resend from Ireland. Resend stores your email address, the email and its delivery log in the United States.</li>
     <li>Gemini requests go through a small Vireo function at Supabase that adds our key and forwards the request to Google’s Gemini API. Google may process that request outside the EU, including in the United States. The request holds only what you chose to send, not your account details.</li>
     <li>Fitbit, Calendar and Drive connections, and crash reports, are handled by Google, which may also process data outside the EU.</li>
     <li>OpenStreetMap services are run by their own operators, and we do not control where their servers are.</li>
@@ -130,6 +132,7 @@
     <li>Android Health Connect provides on-device access to your health data.</li>
     <li>Google’s Gemini API reads text you choose to send, so the app can understand it: the optional free-text plan notes from training setup (off by default; you confirm the result before anything is applied).</li>
     <li>Supabase hosts the cloud database that stores your account data.</li>
+    <li>Resend sends the emails your account needs, such as the link to reset your password. It receives your email address and the text of that email, and nothing from your training or health data.</li>
     <li>Board makers’ own services (Kilter, MoonBoard and the Aurora Climbing boards) receive your board login only if you link that board, only to sign you in and read your logbook, as described under “Climbing boards”.</li>
     <li>OpenStreetMap services (Overpass and Nominatim) are used to find climbing gyms. When you tap “Use current location”, your coordinates are sent once to find gyms nearby; when you search by name, the words you type are sent. Nothing is stored by Vireo, and no account details or health data are sent.</li>
     <li>Google Firebase Crashlytics receives a crash report only if you turn on “Send crash reports” in Settings. It is off by default and you can turn it off at any time. A report holds the error trace, your phone model, Android version, app version and a random installation ID; Vireo adds no health data or account details to it.</li>
