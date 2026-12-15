@@ -1,0 +1,237 @@
+/*
+ * Vireo site, look A "Native" (Dawid, 2026-12-15): a light grouped ground, white panels, hairlines, one forest
+ * tint for actions, Inter Tight titles and Inter body.
+ *
+ * Standalone on purpose: the confirm/ and reset/ pages load this file and not style.css, so nothing here can
+ * change the home page, the privacy page or the terms. When the home page moves to this look, it can load the
+ * tokens below (:root) and the .n-* components it needs. Every class here starts with n-.
+ * Source of the values: the canvas board "A confirm and reset pages".
+ */
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("fonts/inter-tight-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --n-bg: #F2F2EE;
+  --n-card: #FFFFFF;
+  --n-ink: #121411;
+  --n-sub: #62655E;
+  --n-line: #DCDCD5;
+  --n-tint: #2C5A1C;
+  --n-tint-bg: #E8EBE2;
+  --n-warn: #8A4B12;
+  --n-on-tint: #FFFFFF;
+  --n-disp: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --n-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --n-radius-group: 14px;
+  --n-radius-button: 12px;
+  --n-gutter: 20px;
+  --n-column: 520px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+.n-page {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--n-bg);
+  color: var(--n-ink);
+  font: 400 17px/1.4 var(--n-body);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.n-page) :where(h1, h2, p) { margin: 0; }
+.n-page a { touch-action: manipulation; }
+
+.n-page :focus-visible {
+  outline: 3px solid var(--n-tint);
+  outline-offset: 3px;
+}
+.n-page [hidden] { display: none !important; }
+
+/* ---------- header and footer ---------- */
+
+.n-header {
+  border-bottom: 1px solid var(--n-line);
+  background: rgba(255, 255, 255, .82);
+}
+.n-header__in {
+  max-width: var(--n-column);
+  margin: 0 auto;
+  padding: 14px var(--n-gutter);
+}
+.n-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  color: var(--n-ink);
+  text-decoration: none;
+  font: 600 17px/1 var(--n-disp);
+  letter-spacing: -.01em;
+}
+.n-brand img { width: 28px; height: 28px; border-radius: 7px; }
+
+.n-footer {
+  margin-top: auto;
+  width: 100%;
+  max-width: var(--n-column);
+  margin-inline: auto;
+  padding: 24px max(var(--n-gutter), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(var(--n-gutter), env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--n-sub);
+}
+.n-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--n-sub);
+  text-decoration: none;
+}
+.n-footer a:hover { color: var(--n-ink); }
+.n-footer__copy { width: 100%; }
+
+/* ---------- content ---------- */
+
+.n-main {
+  width: 100%;
+  max-width: var(--n-column);
+  margin: 0 auto;
+  padding: 28px var(--n-gutter) 0;
+}
+.n-title {
+  font: 700 34px/1.12 var(--n-disp);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.n-lede { margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--n-sub); text-wrap: pretty; }
+
+.n-stack { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.n-buttons { display: flex; flex-direction: column; gap: 10px; }
+
+/* an inset group, like a settings screen: white, rounded, rows split by hairlines */
+.n-group { background: var(--n-card); border-radius: var(--n-radius-group); overflow: hidden; }
+.n-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--n-line);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.n-row span:first-child { color: var(--n-sub); white-space: nowrap; }
+.n-row span:last-child { font-weight: 500; overflow-wrap: anywhere; text-align: right; }
+.n-code {
+  padding: 26px 16px 24px;
+  /* the trailing letter-space would pull the digits off-centre */
+  padding-left: calc(16px + .12em);
+  text-align: center;
+  font: 600 46px/1 var(--n-disp);
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.n-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: var(--n-radius-button);
+  background: var(--n-tint);
+  color: var(--n-on-tint);
+  font: 600 17px/1 var(--n-body);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.n-button:active { filter: brightness(.92); }
+.n-button--quiet { background: var(--n-tint-bg); color: var(--n-tint); }
+/* with no Open Vireo button (iPhone, laptop) the one button left is the main one */
+.n-buttons:has(#open[hidden]) .n-button--quiet { background: var(--n-tint); color: var(--n-on-tint); }
+
+/* the check and warning marks are drawn from one colour: a mask over currentColor */
+#copy[data-state="ok"]::before, .n-status[data-state]::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--n-icon, var(--n-icon-check)) center / contain no-repeat;
+  mask: var(--n-icon, var(--n-icon-check)) center / contain no-repeat;
+}
+.n-status {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.n-status[data-state="ok"] { color: var(--n-tint); align-items: center; }
+.n-status[data-state="fail"] { color: var(--n-warn); --n-icon: var(--n-icon-warn); }
+.n-status[data-state="fail"]::before { margin-top: 2px; }
+.n-status:empty { display: none; }
+
+:root {
+  --n-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E");
+  --n-icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.2'/%3E%3Cpath d='M8 4.8v3.6M8 11h.01'/%3E%3C/svg%3E");
+}
+
+.n-note { padding: 0 4px; font-size: 13px; line-height: 1.45; color: var(--n-sub); }
+
+/* the "needs the link from your mail" state */
+.n-missing .n-title { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+.n-panel {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--n-card);
+  border-radius: var(--n-radius-group);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.n-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--n-tint);
+  font-weight: 500;
+  text-decoration: none;
+}
+.n-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the intro gives way to the "needs the link" state, which has its own title */
+.n-page:has(.n-missing:not([hidden])) .n-intro { display: none; }
+
+@media (max-width: 360px) {
+  .n-title { font-size: 30px; }
+  .n-code { font-size: 40px; }
+}
+@media (prefers-contrast: more) {
+  :root { --n-sub: #464941; --n-line: #B5B5AD; }
+}

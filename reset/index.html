@@ -5,58 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F2EE">
 <title>Choose a new password · Vireo</title>
 <link rel="icon" href="../img/icon.png">
-<link rel="preload" href="../fonts/roboto-flex-wide.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#B4F03C">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../native.css">
+<noscript><style>.n-intro { display: none; }</style></noscript>
 </head>
-<body>
-<div class="legal-header">
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Main">
-      <a class="brand" href="../">
-        <img src="../img/icon.png" alt="" width="38" height="38">
-        <span>Vireo</span>
-      </a>
-    </nav>
-  </header>
-</div>
-<main>
-  <div class="wrap legal">
-    <section class="title">
-      <h1>Choose a new password</h1>
-      <p>Open this page on the phone where Vireo is installed, then tap the button.</p>
-    </section>
-
-    <article class="doc link-card" id="ready" hidden>
-      <div class="cta-row">
-        <a class="btn btn--cta link-card__button" id="go" href="#">Reset password in Vireo</a>
-      </div>
-      <p class="link-card__note">The link works once and for one hour. You didn&rsquo;t ask for it? Close this page and your password stays as it is.</p>
-    </article>
-
-    <article class="doc" id="missing" hidden>
-      <h2>This page needs the link from your mail</h2>
-      <p>Open the mail from Vireo and tap its button. If the link has expired or was used, choose &ldquo;Forgot password&rdquo; in Vireo and ask for a new one.</p>
-    </article>
-
-    <noscript>
-      <article class="doc">
-        <h2>This page needs JavaScript</h2>
-        <p>The reset link stays in the address of this page, so showing the button takes a little script.</p>
-      </article>
-    </noscript>
+<body class="n-page">
+<header class="n-header">
+  <div class="n-header__in">
+    <a class="n-brand" href="../">
+      <img src="../img/icon.png" alt="" width="28" height="28">
+      <span>Vireo</span>
+    </a>
   </div>
+</header>
+<main class="n-main">
+  <div class="n-intro">
+    <h1 class="n-title">Choose a new password</h1>
+    <p class="n-lede">Open this page on the phone where Vireo is installed, then tap the button.</p>
+  </div>
+
+  <div class="n-stack" id="ready" hidden>
+    <div class="n-buttons">
+      <a class="n-button" id="go" href="#">Reset password in Vireo</a>
+    </div>
+    <p class="n-note">The link works once and for one hour. You didn&rsquo;t ask for it? Close this page and your password stays as it is.</p>
+  </div>
+
+  <section class="n-missing" id="missing" hidden>
+    <h1 class="n-title">This page needs the link from your mail</h1>
+    <p class="n-panel">Open the mail from Vireo and tap its button. If the link has expired or was used, choose &ldquo;Forgot password&rdquo; in Vireo and ask for a new one.</p>
+    <a class="n-link" href="../">Go to vireotrain.app</a>
+  </section>
+
+  <noscript>
+    <section class="n-missing">
+      <h1 class="n-title">This page needs JavaScript</h1>
+      <p class="n-panel">The reset link stays in the address of this page, so showing the button takes a little script.</p>
+      <a class="n-link" href="../">Go to vireotrain.app</a>
+    </section>
+  </noscript>
 </main>
-<footer class="wrap site-footer">
-  <span class="site-footer__brand"><img src="../img/icon.png" alt="" width="28" height="28">Vireo</span>
-  <nav class="site-footer__links" aria-label="Legal">
-    <a href="../privacy/">Privacy policy</a>
-    <a href="../terms/">Terms of service</a>
-    <a href="../delete-account/">Delete your account</a>
-  </nav>
-  <span>© 2026 Vireo</span>
+<footer class="n-footer">
+  <a href="../privacy/">Privacy policy</a>
+  <a href="../terms/">Terms of service</a>
+  <a href="../delete-account/">Delete your account</a>
+  <span class="n-footer__copy">&copy; 2026 Vireo</span>
 </footer>
 <script src="reset.js"></script>
 </body>

@@ -45,10 +45,18 @@
   var copy = document.getElementById('copy');
   var status = document.getElementById('copied');
   var timer;
-  function said(text) {
+  function said(text, ok) {
     status.textContent = text;
+    // data-state only tells the stylesheet which mark and colour to give the message and the button
+    status.dataset.state = ok ? 'ok' : 'fail';
+    copy.dataset.state = ok ? 'ok' : '';
     clearTimeout(timer);
-    timer = setTimeout(function () { status.textContent = ''; copy.textContent = 'Copy code'; }, 3000);
+    timer = setTimeout(function () {
+      status.textContent = '';
+      delete status.dataset.state;
+      delete copy.dataset.state;
+      copy.textContent = 'Copy code';
+    }, 3000);
   }
   function fallbackCopy() {
     var field = document.createElement('textarea');
@@ -66,7 +74,7 @@
   copy.addEventListener('click', function () {
     var shown = function (ok) {
       copy.textContent = ok ? 'Copied' : 'Copy code';
-      said(ok ? 'Code copied. Paste it in Vireo.' : 'Copying did not work. Press and hold the code to copy it.');
+      said(ok ? 'Code copied. Paste it in Vireo.' : 'Copying did not work. Press and hold the code to copy it.', ok);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(function () { shown(true); }, function () { shown(fallbackCopy()); });
