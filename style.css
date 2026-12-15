@@ -1059,3 +1059,31 @@ h1, h2, h3, p { margin: 0; }
   padding: clamp(20px, 3vw, 32px);
 }
 .legal + .site-footer { margin-top: clamp(48px, 6vw, 88px); }
+
+/* ---------- Mail link pages (confirm/, reset/) ---------- */
+
+.link-card { display: flex; flex-direction: column; gap: 20px; }
+.link-card[hidden], #missing[hidden] { display: none; }
+.link-card p { margin: 0; }
+.link-card__for { color: var(--grey); font-size: 16px; overflow-wrap: anywhere; }
+.link-card__for strong { color: var(--ink); }
+.link-card__code {
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: clamp(36px, 9vw, 56px);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: .14em;
+  /* the trailing letter-space would pull the digits off-centre */
+  padding-left: calc(16px + .14em);
+  user-select: all;
+  font-variant-numeric: tabular-nums;
+}
+.link-card__button { border: 0; cursor: pointer; justify-content: center; font-family: inherit; }
+.link-card__button[hidden] { display: none; }
+.link-card__note { color: var(--grey); font-size: 15px; line-height: 1.5; }
+.link-card__note:empty { display: none; }
+.doc a.link-card__button { color: var(--lime); text-decoration: none; }

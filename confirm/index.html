@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Confirm your email · Vireo</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/roboto-flex-wide.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#B4F03C">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="legal-header">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="../">
+        <img src="../img/icon.png" alt="" width="38" height="38">
+        <span>Vireo</span>
+      </a>
+    </nav>
+  </header>
+</div>
+<main>
+  <div class="wrap legal">
+    <section class="title">
+      <h1>Confirm your email</h1>
+      <p>Enter this code in Vireo, or open Vireo from this page with the code filled in.</p>
+    </section>
+
+    <article class="doc link-card" id="ready" hidden>
+      <p class="link-card__for">Code for <strong id="address"></strong></p>
+      <p class="link-card__code" id="code" aria-label="Your code"></p>
+      <div class="cta-row">
+        <button class="btn btn--cta link-card__button" type="button" id="copy">Copy code</button>
+        <a class="btn btn--cta link-card__button" id="open" href="vireo://confirm-email" hidden>Open Vireo</a>
+      </div>
+      <p class="link-card__note" id="copied" role="status" aria-live="polite"></p>
+      <p class="link-card__note">The code works for one hour. You didn&rsquo;t ask for it? Close this page and nothing happens.</p>
+    </article>
+
+    <article class="doc" id="missing" hidden>
+      <h2>This page needs the link from your mail</h2>
+      <p>Open the mail from Vireo and tap its link, or type the six digits from the mail into the app. If the code has expired, ask for a new one in Vireo under Account.</p>
+    </article>
+
+    <noscript>
+      <article class="doc">
+        <h2>This page needs JavaScript</h2>
+        <p>The code stays in the address of this page and never leaves your browser, so showing it takes a little script. You can also type the six digits from the mail into Vireo.</p>
+      </article>
+    </noscript>
+  </div>
+</main>
+<footer class="wrap site-footer">
+  <span class="site-footer__brand"><img src="../img/icon.png" alt="" width="28" height="28">Vireo</span>
+  <nav class="site-footer__links" aria-label="Legal">
+    <a href="../privacy/">Privacy policy</a>
+    <a href="../terms/">Terms of service</a>
+    <a href="../delete-account/">Delete your account</a>
+  </nav>
+  <span>© 2026 Vireo</span>
+</footer>
+<script src="confirm.js"></script>
+</body>
+</html>
