@@ -1,0 +1,219 @@
+/* Vireo home page (A2 "Daylight", Dec 2026). Only index.html uses this file; the other pages keep style.css.
+   Desktop follows the 1440 px design board, phone (under 900 px) the 390 px board. */
+
+@font-face{font-family:Geist;src:url(fonts/geist-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#FFFFFF;--ink:#0E0F0C;--sub:#5C6058;--line:#E3E4DF;--panel:#F1F2EE;--sky:#E9EEF0;--night:#0E0F0C;
+  --font:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --e:cubic-bezier(.16,.62,.33,.91);   /* the slowing curve of Google Store's intros */
+  --slow:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.page{max-width:1600px;margin:0 auto}
+
+/* ---------------------------------------------------------------- shared pieces */
+h2{font:600 clamp(34px,3.6vw,52px)/1.04 var(--font);letter-spacing:-.035em}
+.lede{font-size:clamp(17px,1.32vw,19px);line-height:1.5;color:var(--sub)}
+.small{font:500 14px/1.4 var(--font);color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;text-decoration:none;background:var(--ink);color:#fff;font:600 16px/1 var(--font);padding:17px 26px;border-radius:999px;
+  transition:opacity .15s ease,transform .3s cubic-bezier(.5,0,.35,1)}
+.btn--line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{opacity:.86}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.nav a:focus-visible,.foot a:focus-visible,.priv a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* an app piece: the surface colour it was cut from, so the rounded corner never shows a fringe */
+.piece{border-radius:26px;overflow:hidden;box-shadow:0 24px 50px rgba(20,22,18,.22)}
+.piece img{width:100%;height:auto}
+.piece--clay{background:#F3DFC9;padding:22px}
+.piece--paper{background:#FBF9F4;padding:18px;box-shadow:0 18px 40px rgba(20,22,18,.10)}
+.piece--sand{background:#E9E5DA;border-radius:22px;box-shadow:0 24px 50px rgba(20,22,18,.26)}
+.piece__sub{padding:0 3.5% 3.5%}
+.piece__sub img{border-radius:14px;background:#fff}
+.piece--white{background:#fff;border-radius:22px}
+.piece--pad2{padding:2%}
+.piece--pad3{padding:3%;border-radius:20px}
+
+/* the phone: a light metal rim around a thin black bezel, no camera hole, no side buttons (after Flighty's hero phone) */
+.phone{--w:272px;flex:none;width:var(--w);padding:max(2px,calc(var(--w)*.009));border-radius:calc(var(--w)*.152);
+  background:linear-gradient(160deg,#e9e9ec 0,#b7b8bc 35%,#8d8e93 60%,#d4d5d8 100%);box-shadow:0 26px 54px rgba(20,22,18,.18)}
+.phone__bezel{padding:calc(var(--w)*.02);border-radius:calc(var(--w)*.143);background:#0b0b0c}
+.phone__screen{border-radius:calc(var(--w)*.123);overflow:hidden;background:#0b0b0c}
+.phone__screen img{width:100%;height:auto;aspect-ratio:1080/2340}
+
+.tag{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.92);color:var(--ink);font:600 13px/1 var(--font);padding:8px 12px;border-radius:999px}
+
+/* ---------------------------------------------------------------- nav */
+.nav{display:flex;align-items:center;gap:30px;padding:22px 48px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:700 21px/1 var(--font);letter-spacing:-.02em}
+.brand img{border-radius:9px}
+.nav__links{display:flex;gap:30px}
+.nav__links a{text-decoration:none;font:500 15px/1 var(--font)}
+.nav__links a:hover{opacity:.65}
+.btn--nav{font-size:15px;padding:13px 20px;white-space:nowrap}
+.btn--nav .narrow{display:none}
+
+/* ---------------------------------------------------------------- hero */
+.hero-type{padding:56px 48px 44px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.hero-type h1{grid-column:1 / span 7;font:600 clamp(64px,7.25vw,104px)/.94 var(--font);letter-spacing:-.05em}
+.hero-type__side{grid-column:9 / span 4;display:flex;flex-direction:column;gap:22px}
+.hero__frame{position:relative;overflow:hidden;height:clamp(560px,57vw,820px)}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero__shade{position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,0))}
+.hero__card{position:absolute;right:clamp(32px,6.7vw,96px);top:72px;width:clamp(320px,30vw,430px)}
+.hero__cap{position:absolute;left:48px;bottom:36px;font:500 16px/1.3 var(--font);color:#fff}
+
+/* ---------------------------------------------------------------- statement */
+.state{padding:120px 48px 112px}
+.state p{max-width:1080px;font:600 clamp(30px,4vw,58px)/1.08 var(--font);letter-spacing:-.035em}
+.state span{color:#9A9D95}
+
+/* ---------------------------------------------------------------- split: photo | Capacity panel */
+.split{padding:0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;height:860px}
+.split__photo{position:relative;overflow:hidden;border-radius:32px;min-height:0}
+.split__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.split__panel{background:var(--panel);border-radius:32px;padding:56px;display:flex;flex-direction:column;gap:20px;min-height:0}
+.split__panel .lede{max-width:480px}
+.split__card{margin-top:auto;display:flex;justify-content:center}
+.split__card .piece{width:430px;max-width:100%}
+
+/* ---------------------------------------------------------------- four phones */
+.app{padding:24px 24px 0}
+.app__box{background:var(--sky);border-radius:32px;padding:88px 48px 96px;display:flex;flex-direction:column;gap:56px}
+.app__head{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.app__head .lede{max-width:620px}
+.phones{display:flex;gap:32px;justify-content:center;align-items:flex-start}
+.phones .phone{--w:clamp(180px,18.9vw,272px)}
+.phones .phone--low{margin-top:44px}
+
+/* ---------------------------------------------------------------- feature cards */
+.feat{padding:120px 24px 0;display:flex;flex-direction:column;gap:40px}
+.feat>h2{padding:0 24px}
+.feat__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{container-type:inline-size;display:flex;flex-direction:column}
+.card__photo{position:relative;height:560px;border-radius:28px;overflow:hidden}
+.card__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* the app piece hangs 45% below the photo; on desktop every card keeps the tallest hang, so the titles line up */
+.card__ui{display:flex;height:calc(.28 * 100cqw)}
+.card__ui--left{justify-content:flex-start;padding-left:18px}
+.card__ui--right{justify-content:flex-end;padding-right:18px}
+.card__piece{width:calc(var(--s) * 100cqw);margin-top:calc(-.55 * var(--s) * var(--r) * 100cqw);align-self:flex-start;position:relative}
+.card__text{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.card__text h3{font:600 28px/1.1 var(--font);letter-spacing:-.025em}
+.card__text p{font-size:16px;color:var(--sub)}
+
+/* ---------------------------------------------------------------- season */
+.season{padding:120px 24px 0}
+.season__box{background:var(--night);color:#fff;border-radius:32px;height:660px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.season__text{padding:0 72px;display:flex;flex-direction:column;gap:22px}
+.season__text .lede{color:#B9BCB3;max-width:500px}
+.season__phone{align-self:start;display:flex;justify-content:center;padding-top:72px}
+.phone--big{--w:330px;box-shadow:none}
+
+/* ---------------------------------------------------------------- privacy + join */
+.priv{padding:120px 48px 112px;display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-end;justify-content:space-between}
+.priv__text{display:flex;flex-direction:column;gap:20px;max-width:760px}
+.priv__text .lede{max-width:620px}
+.priv__text a{color:var(--ink);text-underline-offset:3px}
+.priv__join{display:flex;flex-direction:column;gap:16px;max-width:420px}
+
+.foot{border-top:1px solid var(--line);padding:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;font:400 14px/1.4 var(--font);color:var(--sub)}
+.foot a{color:var(--ink);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* ---------------------------------------------------------------- narrower laptops */
+@media (max-width:1180px){
+  .nav__links{display:none}
+  .hero-type h1{grid-column:1 / span 8}
+  .hero-type__side{grid-column:9 / span 4}
+  .split{height:760px}
+  .split__panel{padding:40px}
+  .card__photo{height:480px}
+  .season__text{padding:0 48px}
+  .phone--big{--w:290px}
+}
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width:899px){
+  .nav{padding:16px 20px}
+  .btn--nav{font-size:14px;padding:11px 16px}
+  .btn--nav .wide{display:none}
+  .btn--nav .narrow{display:inline}
+  .hero-type{padding:28px 20px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .hero-type h1{font-size:clamp(40px,13.3vw,60px);line-height:.98;letter-spacing:-.045em}
+  .hero-type__side{gap:18px}
+  .btns .btn{width:100%;text-align:center}
+  .hero__frame{height:600px}
+  .hero__img{object-position:57% 50%}
+  .hero__shade,.hero__cap{display:none}
+  .hero__card{left:14px;right:auto;top:14px;width:min(262px,70vw)}
+  .piece--clay{padding:12px;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .state{padding:64px 20px 56px}
+  .state p{font-size:clamp(24px,7.2vw,32px)}
+  .split{padding:0 12px;display:flex;flex-direction:column;gap:12px;height:auto}
+  .split__photo{height:420px;border-radius:22px}
+  .split__panel{border-radius:22px;padding:28px 20px 24px;gap:16px}
+  .split__card{margin-top:8px}
+  .split__card .piece{width:320px;padding:14px;border-radius:22px}
+  .app{padding:12px 12px 0}
+  .app__box{border-radius:22px;padding:36px 0;gap:28px}
+  .app__head{padding:0 20px;align-items:flex-start;text-align:left}
+  .phones{justify-content:flex-start;gap:16px;overflow:hidden;padding:4px 20px 0}
+  .phones .phone{--w:214px;box-shadow:0 16px 34px rgba(20,22,18,.18)}
+  .phones .phone--low{margin-top:0}
+  .phones .phone--wide{display:none}
+  .feat{padding:64px 12px 0}
+  .feat>h2{padding:0 8px}
+  .feat__grid{display:flex;flex-direction:column;gap:40px}
+  .card__photo{height:min(470px,120vw);border-radius:22px}
+  .tag{left:14px;top:14px;font-size:12px}
+  .card__ui{height:calc(.45 * var(--s) * var(--r) * 100cqw + 6px)}
+  .card__ui--left{padding-left:14px}
+  .card__ui--right{padding-right:14px}
+  .card__text{padding-top:14px}
+  .card__text h3{font-size:24px}
+  .season{padding:64px 12px 0}
+  .season__box{border-radius:22px;padding:36px 20px 0;display:flex;flex-direction:column;align-items:stretch;gap:16px;height:640px}
+  .season__text{padding:0;gap:16px}
+  .season__phone{padding-top:12px}
+  .phone--big{--w:260px}
+  .priv{padding:96px 20px 64px}
+  .priv__join{max-width:none;width:100%}
+  .foot{padding:24px 20px}
+}
+
+/* ---------------------------------------------------------------- motion
+   Studied on store.google.com: items rise about 20 px and fade in over 0.6 s on one slowing curve, a beat apart.
+   The hero plays once on load; everything below is revealed by home.js as it comes on screen.
+   With reduced motion on, nothing moves: every element's own style is its finished look. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes settle{from{opacity:0;transform:scale(1.06)}}
+  @keyframes lift{from{opacity:0;transform:translateY(28px) scale(.97)}}
+  .nav{animation:fade .5s var(--e) both}
+  .hero-type h1{animation:rise .7s var(--e) 80ms both}
+  .hero-type__side>*{animation:rise .6s var(--e) both}
+  .hero-type__side>:nth-child(1){animation-delay:260ms}
+  .hero-type__side>:nth-child(2){animation-delay:335ms}
+  .hero-type__side>:nth-child(3){animation-delay:410ms}
+  .hero__img{animation:settle 1.4s var(--slow) 120ms both}
+  .hero__card{animation:lift .8s var(--e) 620ms both}
+  .hero__cap{animation:fade .6s var(--e) 900ms both}
+
+  .js [data-r]{opacity:0;transition:opacity .7s var(--e) var(--d,0ms),transform .8s var(--e) var(--d,0ms)}
+  .js [data-r=rise]{transform:translateY(20px)}
+  .js [data-r=rise-l]{transform:translateY(44px)}
+  .js [data-r=lift]{transform:translateY(28px) scale(.97)}
+  .js [data-r=pop]{transform:scale(.88)}
+  .js [data-r=zoom]{opacity:1;transform:scale(1.08);transition:transform 1.4s var(--slow) var(--d,0ms)}
+  .js [data-r=up]{opacity:1;transform:translateY(110px);transition:transform 1.4s var(--slow) var(--d,0ms)}
+  .js [data-r].in{opacity:1;transform:none}
+}
