@@ -3,40 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
 <title>Vireo privacy policy</title>
 <link rel="icon" href="../img/icon.png">
-<link rel="preload" href="../fonts/roboto-flex-wide.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#B4F03C">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../pages.css">
 </head>
 <body>
-<div class="legal-header">
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Main">
-      <a class="brand" href="../">
-        <img src="../img/icon.png" alt="" width="38" height="38">
-        <span>Vireo</span>
-      </a>
-      <div class="site-nav__links">
-        <a class="site-nav__link" href="../#capacity">Capacity</a>
-        <a class="site-nav__link" href="../#season">Season</a>
-        <a class="btn btn--nav" href="../#join">Join the test</a>
-      </div>
-    </nav>
-  </header>
-</div>
+<div class="page">
+
+<header class="nav">
+  <a class="brand" href="../"><img src="../img/home/icon.png" alt="" width="32" height="32"><span>Vireo</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="../#how">How it plans</a>
+    <a href="../#capacity">Capacity</a>
+    <a href="../#season">Season</a>
+    <a href="../#privacy">Privacy</a>
+  </nav>
+  <a class="btn btn--nav" href="../#join"><span class="wide">Join the private test</span><span class="narrow">Join the test</span></a>
+</header>
+
 <main>
-  <div class="wrap legal">
-    <section class="title">
-      <h1>Privacy policy</h1>
-      <p>Vireo is a personal health and fitness companion. This policy explains what information the app collects, how it is used, and the choices you have.</p>
-      <p class="updated">Last updated 14 December 2026</p>
-    </section>
+  <section class="head">
+    <h1>Privacy policy</h1>
+    <div class="head__side">
+      <p class="lede">Vireo is a personal health and fitness companion. This policy explains what information the app collects, how it is used, and the choices you have.</p>
+      <p class="small">Last updated 14 December 2026</p>
+    </div>
+  </section>
+
+  <div class="legal">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc__label">On this page</p>
+      <ol>
+      <li><a href="#who-is-responsible">Who is responsible</a></li>
+      <li><a href="#information-we-collect">Information we collect</a></li>
+      <li><a href="#data-from-google">Data from Google</a></li>
+      <li><a href="#climbing-boards">Climbing boards</a></li>
+      <li><a href="#how-we-use-your-information">How we use your information</a></li>
+      <li><a href="#why-we-may-use-it">Why we may use it: legal basis</a></li>
+      <li><a href="#withdrawing-your-consent-for-health">Withdrawing your consent for health data</a></li>
+      <li><a href="#where-your-data-is-stored">Where your data is stored</a></li>
+      <li><a href="#how-long-we-keep-your">How long we keep your data, and what deleting your account removes</a></li>
+      <li><a href="#where-your-data-is-processed">Where your data is processed, and transfers outside the EU</a></li>
+      <li><a href="#your-rights">Your rights</a></li>
+      <li><a href="#third-party-services">Third-party services</a></li>
+      <li><a href="#your-choices">Your choices</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+    <details class="toc-phone">
+      <summary>On this page</summary>
+      <ol>
+      <li><a href="#who-is-responsible">Who is responsible</a></li>
+      <li><a href="#information-we-collect">Information we collect</a></li>
+      <li><a href="#data-from-google">Data from Google</a></li>
+      <li><a href="#climbing-boards">Climbing boards</a></li>
+      <li><a href="#how-we-use-your-information">How we use your information</a></li>
+      <li><a href="#why-we-may-use-it">Why we may use it: legal basis</a></li>
+      <li><a href="#withdrawing-your-consent-for-health">Withdrawing your consent for health data</a></li>
+      <li><a href="#where-your-data-is-stored">Where your data is stored</a></li>
+      <li><a href="#how-long-we-keep-your">How long we keep your data, and what deleting your account removes</a></li>
+      <li><a href="#where-your-data-is-processed">Where your data is processed, and transfers outside the EU</a></li>
+      <li><a href="#your-rights">Your rights</a></li>
+      <li><a href="#third-party-services">Third-party services</a></li>
+      <li><a href="#your-choices">Your choices</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+      </ol>
+    </details>
     <article class="doc">
-  <h2>Who is responsible</h2>
+  <h2 id="who-is-responsible">Who is responsible</h2>
   <p>Vireo is run by Katarzyna Andriskowska, Kreuzherrenstraße 31, 41189 Mönchengladbach, Germany. Under the EU General Data Protection Regulation (GDPR) we are the controller of the personal data described here. You can reach us at <a href="mailto:privacy@vireotrain.app">privacy@vireotrain.app</a>.</p>
 
-  <h2>Information we collect</h2>
+  <h2 id="information-we-collect">Information we collect</h2>
   <ul>
     <li>Account details: your name, email address and chosen username. Your password is never stored directly; only a secure cryptographic hash of it is kept.</li>
     <li>Health and fitness data, read through Android Health Connect with your permission: heart rate variability, resting heart rate, sleep, recovery, activity and steps, calories, weight, body fat, height and related metrics.</li>
@@ -49,7 +94,7 @@
   </ul>
 
   <div class="callout">
-  <h2>Data from Google</h2>
+  <h2 id="data-from-google">Data from Google</h2>
   <p>You can connect Vireo to parts of your Google account. Each connection is optional, asks for your permission on Google’s own screen, and can be removed at any time.</p>
   <ul>
     <li><strong>Fitbit data (Google Health API), read-only:</strong> activity and fitness, health metrics and measurements (such as heart rate, heart rate variability and weight), sleep, your Fitbit profile and settings. Vireo uses this data to show your dashboard and history and to calculate your readiness, sleep and training load. Vireo never writes anything to your Fitbit account.</li>
@@ -62,7 +107,7 @@
 
   </div>
 
-  <h2>Climbing boards</h2>
+  <h2 id="climbing-boards">Climbing boards</h2>
   <p>Vireo can work with Kilter, Tension, MoonBoard and the other boards that run on the Aurora Climbing platform (Decoy, Grasshopper, So iLL, Touchstone and Aurora). Every part of this is optional.</p>
   <ul>
     <li><strong>Linking a board account.</strong> When you link an account, the email or username and password you type are sent over an encrypted connection to that board’s own service, to sign you in: Kilter’s servers for Kilter, moonboard.com for MoonBoard, and the board’s own app servers for the Aurora boards. They are not sent to Vireo’s servers. Vireo then reads your logbook from that service: the climbs you ticked, with details such as name, angle, attempts, grade, stars, your comment and the date, as far as that board records them. Vireo only reads; it never adds, changes or deletes anything in your board account.</li>
@@ -76,10 +121,10 @@
     <li><strong>Beta links.</strong> You can save a web address against a board climb. It is stored in your Vireo account with the rest of your board data. When you open it, your phone hands it to your browser or another app. Vireo itself makes no request to the address.</li>
   </ul>
 
-  <h2>How we use your information</h2>
+  <h2 id="how-we-use-your-information">How we use your information</h2>
   <p>Your data is used to calculate your Capacity, sleep score and load, to show your dashboard and history, to generate your training plan, and to keep your information in sync across your devices.</p>
 
-  <h2>Why we may use it: legal basis</h2>
+  <h2 id="why-we-may-use-it">Why we may use it: legal basis</h2>
   <ul>
     <li><strong>Your account and syncing</strong> (name, email, username, profile, training logs, board data, preferences): this is needed to provide the service you signed up for (Article 6(1)(b) GDPR, contract).</li>
     <li><strong>Health data</strong> (readings from Health Connect and Fitbit, such as sleep, heart rate and heart rate variability, activity, weight and body measurements, and the injuries, check-ins and weight you enter yourself): this is data about your health, a special category. We use it only with your explicit consent (Article 9(2)(a) GDPR). You give it with a separate, optional checkbox when you create an account, or on one screen the first time you open the app if your account has no decision yet. The consent is separate from accepting the terms, and Vireo works without it: you can log climbs and get training plans, and Capacity, sleep and recovery stay empty until you allow health data.</li>
@@ -87,13 +132,13 @@
     <li><strong>Keeping the service safe and affordable:</strong> a daily count of how many Gemini requests each account makes, so one account cannot run up the bill or abuse the service. It holds no text or images. Our legitimate interest (Article 6(1)(f) GDPR).</li>
   </ul>
 
-  <h2>Withdrawing your consent for health data</h2>
+  <h2 id="withdrawing-your-consent-for-health">Withdrawing your consent for health data</h2>
   <p>You can withdraw it at any time in the app: Account, Health data consent, Withdraw consent. Vireo then stops reading Health Connect and Fitbit. Withdrawing does not make earlier use unlawful, and it does not delete what is already stored: that stays until you delete your account. Things you typed in yourself (weight, injuries, check-ins) can still be saved while consent is withdrawn; delete your account if you want them gone. You can allow health data again at any time.</p>
 
-  <h2>Where your data is stored</h2>
+  <h2 id="where-your-data-is-stored">Where your data is stored</h2>
   <p>Data is stored on your device and in your personal account in our cloud database, linked to your account identifier so it can follow you across devices.</p>
 
-  <h2>How long we keep your data, and what deleting your account removes</h2>
+  <h2 id="how-long-we-keep-your">How long we keep your data, and what deleting your account removes</h2>
   <p>We keep your data for as long as your account exists. You can delete your account in the app (Account, Delete my account), on the <a href="../delete-account/">delete account page</a>, or by emailing us. Deleting removes, in this order: everything stored for you in our cloud database (your synced profile, settings, training, logs, board data and heart-rate series), then your sign-in account with its linked identities and sessions; the app then clears everything it holds on your phone.</p>
   <p>Some things are not removed by deleting your account:</p>
   <ul>
@@ -104,7 +149,7 @@
     <li>Your account with a board maker (Kilter, MoonBoard, Aurora), which Vireo never changes.</li>
   </ul>
 
-  <h2>Where your data is processed, and transfers outside the EU</h2>
+  <h2 id="where-your-data-is-processed">Where your data is processed, and transfers outside the EU</h2>
   <ul>
     <li>Our cloud database and sign-in service run at Supabase in Ireland (AWS region eu-west-1), inside the EU.</li>
     <li>Account emails are sent by Resend from Ireland. Resend stores your email address, the email and its delivery log in the United States.</li>
@@ -114,7 +159,7 @@
   </ul>
   <p>When data leaves the EU, the transfer relies on a safeguard the GDPR allows, such as an adequacy decision or standard contractual clauses, as offered by the provider.</p>
 
-  <h2>Your rights</h2>
+  <h2 id="your-rights">Your rights</h2>
   <p>You have the right to:</p>
   <ul>
     <li>get a copy of your data (access) and receive it in a common, machine-readable format (portability);</li>
@@ -127,7 +172,7 @@
   </ul>
   <p>To use any of these, email <a href="mailto:privacy@vireotrain.app">privacy@vireotrain.app</a>. Deleting your account and withdrawing health data consent you can also do yourself in the app.</p>
 
-  <h2>Third-party services</h2>
+  <h2 id="third-party-services">Third-party services</h2>
   <ul>
     <li>Android Health Connect provides on-device access to your health data.</li>
     <li>Google’s Gemini API reads text you choose to send, so the app can understand it: the optional free-text plan notes from training setup (off by default; you confirm the result before anything is applied).</li>
@@ -139,28 +184,28 @@
   </ul>
   <p>We do not sell your personal data or use it for advertising.</p>
 
-  <h2>Your choices</h2>
+  <h2 id="your-choices">Your choices</h2>
   <p>You can sign out at any time, withdraw your health data consent in the app, revoke Health Connect permissions in your Android settings, disconnect your Google account as described above, and delete your account in the app or by emailing us.</p>
 
-  <h2>Children</h2>
+  <h2 id="children">Children</h2>
   <p>Vireo is for people aged 16 or older. It is not intended for anyone younger, and we do not knowingly collect data from them. If you think a younger person has an account, email us and we will delete it.</p>
 
-  <h2>Changes</h2>
+  <h2 id="changes">Changes</h2>
   <p>We may update this policy; material changes will be shown on this page.</p>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <p>Questions about this policy can be sent to <a href="mailto:privacy@vireotrain.app">privacy@vireotrain.app</a>.</p>
     </article>
   </div>
 </main>
-<footer class="wrap site-footer">
-  <span class="site-footer__brand"><img src="../img/icon.png" alt="" width="28" height="28">Vireo</span>
-  <nav class="site-footer__links" aria-label="Legal">
-    <a href="../privacy/" aria-current="page">Privacy policy</a>
-    <a href="../terms/">Terms of service</a>
-    <a href="../delete-account/">Delete your account</a>
-  </nav>
-  <span>© 2026 Vireo</span>
+
+<footer class="foot">
+  <a href="../privacy/" aria-current="page">Privacy policy</a>
+  <a href="../terms/">Terms of service</a>
+  <a href="../delete-account/">Delete your account</a>
+  <span>&copy; 2026 Vireo</span>
 </footer>
+
+</div>
 </body>
 </html>

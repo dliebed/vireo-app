@@ -1,0 +1,58 @@
+/* What every Vireo page shares (A2 "Daylight", Dec 2026): font, colours, type, buttons, nav and footer.
+   The home page adds home.css, the other pages add pages.css. */
+
+@font-face{font-family:Geist;src:url(fonts/geist-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#FFFFFF;--ink:#0E0F0C;--sub:#5C6058;--line:#E3E4DF;--panel:#F1F2EE;--sky:#E9EEF0;--night:#0E0F0C;
+  --font:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --e:cubic-bezier(.16,.62,.33,.91);   /* the slowing curve of Google Store's intros */
+  --slow:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.page{max-width:1600px;margin:0 auto}
+
+h2{font:600 clamp(34px,3.6vw,52px)/1.04 var(--font);letter-spacing:-.035em}
+.lede{font-size:clamp(17px,1.32vw,19px);line-height:1.5;color:var(--sub)}
+.small{font:500 14px/1.4 var(--font);color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;text-decoration:none;background:var(--ink);color:#fff;font:600 16px/1 var(--font);padding:17px 26px;border-radius:999px;
+  transition:opacity .15s ease,transform .3s cubic-bezier(.5,0,.35,1)}
+.btn--line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{opacity:.86}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.nav a:focus-visible,.foot a:focus-visible,.priv a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------------------------------------------------------------- nav */
+.nav{display:flex;align-items:center;gap:30px;padding:22px 48px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:700 21px/1 var(--font);letter-spacing:-.02em}
+.brand img{border-radius:9px}
+.nav__links{display:flex;gap:30px}
+.nav__links a{text-decoration:none;font:500 15px/1 var(--font)}
+.nav__links a:hover{opacity:.65}
+.btn--nav{font-size:15px;padding:13px 20px;white-space:nowrap}
+.btn--nav .narrow{display:none}
+
+/* ---------------------------------------------------------------- footer */
+.foot{border-top:1px solid var(--line);padding:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;font:400 14px/1.4 var(--font);color:var(--sub)}
+.foot a{color:var(--ink);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot a[aria-current]{color:var(--sub)}
+
+@media (max-width:1180px){
+  .nav__links{display:none}
+}
+
+@media (max-width:899px){
+  .nav{padding:16px 20px}
+  .btn--nav{font-size:14px;padding:11px 16px}
+  .btn--nav .wide{display:none}
+  .btn--nav .narrow{display:inline}
+  .btns .btn{width:100%;text-align:center}
+  .foot{padding:24px 20px}
+}
